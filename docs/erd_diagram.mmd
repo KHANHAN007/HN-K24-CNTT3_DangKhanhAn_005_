@@ -1,0 +1,96 @@
+erDiagram
+    USER ||--o{ BANK_ACCOUNT : owns
+    USER ||--o{ KYC_PROFILE : verifies
+    USER ||--o{ LOGIN_EVENT : creates
+    USER ||--o{ NOTIFICATION : receives
+    BANK_ACCOUNT ||--o{ TRANSACTION : source
+    BANK_ACCOUNT ||--o{ TRANSACTION : target
+    BANK_ACCOUNT ||--o{ SAVING_ACCOUNT : funds
+    TRANSACTION ||--o| FRAUD_ALERT : may_trigger
+    TRANSACTION }o--|| TRANSFER_LIMIT : checks
+
+    USER {
+        uuid id PK
+        string full_name
+        string email
+        string phone
+        string user_type
+        string status
+        datetime created_at
+    }
+
+    KYC_PROFILE {
+        uuid id PK
+        uuid user_id FK
+        string kyc_status
+        string document_type
+        string document_no
+        datetime verified_at
+    }
+
+    BANK_ACCOUNT {
+        uuid id PK
+        uuid user_id FK
+        string account_no
+        decimal balance
+        decimal monthly_average_balance
+        string account_type
+        string status
+    }
+
+    TRANSACTION {
+        uuid id PK
+        uuid from_account_id FK
+        uuid to_account_id FK
+        decimal amount
+        decimal fee
+        string transfer_type
+        string status
+        datetime created_at
+    }
+
+    TRANSFER_LIMIT {
+        uuid id PK
+        string kyc_status
+        decimal daily_limit
+        string currency
+    }
+
+    SAVING_ACCOUNT {
+        uuid id PK
+        uuid account_id FK
+        decimal principal
+        int term_months
+        decimal interest_rate
+        date maturity_date
+        string status
+    }
+
+    FRAUD_ALERT {
+        uuid id PK
+        uuid transaction_id FK
+        string reason
+        int risk_score
+        string status
+        datetime created_at
+    }
+
+    LOGIN_EVENT {
+        uuid id PK
+        uuid user_id FK
+        string device_id
+        string ip_address
+        string location
+        boolean new_location
+        datetime created_at
+    }
+
+    NOTIFICATION {
+        uuid id PK
+        uuid user_id FK
+        string channel
+        string title
+        string message
+        string status
+        datetime sent_at
+    }
